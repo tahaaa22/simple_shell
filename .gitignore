@@ -1,3 +1,8 @@
+hsh
+*.o
+*.out
 TEST_SUITES
 allowed_functions
 runchecker.bash
+.DS_Store
+.vscode/

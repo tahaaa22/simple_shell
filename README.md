@@ -1,96 +1,59 @@
-# UNIX Command Interpreter
+# Simple UNIX Shell (`hsh`)
 
-A simple UNIX command interpreter built from scratch.
+Custom POSIX-style UNIX command-line interpreter written from scratch in C for Linux, featuring custom input reading (`_getline`), tokenization (`_strtok`), PATH resolution, process management (`fork` / `execve` / `wait`), and built-in commands (`env`, `exit`).
 
-## Overview
+## Implemented Features
 
-This project is a simple UNIX command interpreter, developed to understand systems programming and the workings of a command-line interface (CLI). It was built in collaboration with [Basem1166](#).
-
-## Features
-
-- Basic UNIX command execution such as `ls`, `cd`, `pwd`, `echo`, etc.
-- Supports input/output redirection and piping.
-- Custom-built command parser and executor.
-- Error handling for command execution and input.
+- **Interactive & Non-Interactive Modes:** Supports TTY prompt loops as well as piped scripts and batch commands.
+- **Process Creation & PATH Lookup:** Resolves executable commands via `PATH` (`nopath`) and spawns child processes with `fork`, `execve`, and `wait`.
+- **Custom String & Buffer Helpers:** Implements `_getline`, `_strtok`, `_realloc`, `_getenv`, `_strdup`, and `_memcpy` to minimize reliance on higher-level helpers.
+- **Built-in Commands:** Handles built-in `env` inspection and `exit` handling.
+- **Memory-Checked in Valgrind:** Verified for heap allocations and clean teardown during execution.
 
 ## Project Structure
 
-- **`shell.c`**: Contains the main loop for the shell interpreter.
-- **`shell.h`**: Header file with definitions and function prototypes used across the program.
-- **`execution.c`**: Handles the execution of commands.
-- **`shellutil.c`**: Utility functions for managing shell operations.
-- **`utilities1.c`**, **`utilities2.c`**: Additional utility functions to support command processing.
-- **`hsh`**: Executable file for the interpreter.
-- **`TEST_SUITE/`**: Directory containing test cases to validate different functionalities.
-- **`.gitignore`**: Specifies files and directories to be ignored by Git.
-- **`AUTHORS`**: Contains the names and contact details of the authors.
-- **`README.md`**: Documentation file (this file).
-
-## Getting Started
-
-### Prerequisites
-
-To run this interpreter, you will need:
-
-- A UNIX-like operating system (Linux, macOS, etc.)
-- A C compiler (such as `gcc`)
-
-### Installation
-
-1. Clone the repository:
-
-    ```bash
-    git clone https://github.com/tahaaa22/simple_shell.git
-    cd simple_shell
-    ```
-
-2. Compile the source code:
-
-    ```bash
-    gcc -o hsh shell.c execution.c shellutil.c utilities1.c utilities2.c
-    ```
-
-3. Run the interpreter:
-
-    ```bash
-    ./hsh
-    ```
-
-## Usage
-
-Once you run the interpreter, you can execute UNIX commands directly from the CLI. For example:
-
-```bash
-$ ls -l
-$ cd /home/user
-$ echo "Hello, World!"
-$ cat file.txt | grep "search_term"
+```text
+simple_shell/
+├── shell.c        # Entry point and interactive/non-interactive loop
+├── shell.h        # Shared structs, prototypes, and system headers
+├── execution.c    # Process forking, execve dispatch, and status handling
+├── shellutil.c    # Built-ins, PATH resolution, and environment helpers
+├── utilities1.c   # String helpers (_strlen, _strcmp, _strcpy, _strcat)
+├── utilities2.c   # Custom _getline, _strtok, and _realloc implementations
+├── TEST_SUITE/    # Automated shell regression scripts (checker.bash)
+├── AUTHORS
+└── LICENSE
 ```
 
-## Design
+## Build, Run & Memory Check
 
-The interpreter consists of several modules:
+```bash
+git clone https://github.com/tahaaa22/simple_shell.git
+cd simple_shell
+gcc -Wall -Werror -Wextra -pedantic -std=gnu89 *.c -o hsh
 
-- **`shell.c`**: Implements the main loop that reads user input and triggers command processing.
-- **`execution.c`**: Contains the logic to execute commands, handle processes, and manage I/O redirection.
-- **`shellutil.c`, `utilities1.c`, `utilities2.c`**: Provide various utility functions for parsing commands, handling errors, and other operations.
+# Interactive mode
+./hsh
 
-## Testing
+# Non-interactive piped mode
+echo "ls -la" | ./hsh
 
-To test the interpreter, run the test scripts available in the `TEST_SUITE/` directory:
+# Valgrind leak check
+valgrind --leak-check=full ./hsh
+```
+
+To run the bundled shell test suite:
 
 ```bash
 cd TEST_SUITE
-./run_tests.sh
+./checker.bash ../hsh
 ```
 
 ## Authors
 
-- [Ahmed Taha](https://github.com/tahaaa22)
-- [Basem el-galfy](https://github.com/simple_shell)
+- [Ahmed Wis](https://github.com/tahaaa22)
+- Basem El-Galfy
 
-## Acknowledgments
+## License
 
-Thanks to the open-source community for the resources and inspiration.
-
----
+Released under the [MIT License](LICENSE).
